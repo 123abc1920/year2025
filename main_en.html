@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Итоги 2025</title>
+    <link href="src/output.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.3.5/dist/alpine.min.js" defer></script>
+    <meta name="viewport" content="
+    width=device-width,
+    initial-scale=1.0,
+    maximum-scale=1.0,
+    minimum-scale=1.0,
+    user-scalable=no,
+    viewport-fit=cover">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.min.css">
+</head>
+
+<body x-data="{
+    show: 1,
+    images: ['', '/arts/1.png', '/arts/2.png', '/arts/3.png', '/arts/4.png', '/arts/5.png', '/arts/6.png', '/arts/7.png', '/arts/8.png', '/arts/9.png', '/arts/10.png', '/arts/11.png', '/arts/12.png'],
+    months: ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    currentIndex: 1,
+    prev() {
+        this.currentIndex = this.currentIndex === 1 ? this.show = 1 : this.currentIndex - 1;
+    },
+    next() {
+        if (this.currentIndex === this.images.length - 1) {
+            this.show = 3;
+        } else {
+            this.currentIndex++;
+        }
+    }
+}">
+
+    <div x-show="show==1" x-transition:enter="transition ease-out duration-1500"
+        x-transition:enter-start="opacity-0 scale-50" x-transition:enter-end="opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-500" x-transition:leave-start="opacity-100 scale-100"
+        x-transition:leave-end="opacity-0 scale-90"
+        class="h-full w-full overflow-hidden bg-gradient-to-r from-indigo-800 to-indigo-950">
+        <div class="blob blob1 bg-indigo-800"></div>
+        <div class="blob blob2 bg-indigo-900"></div>
+        <div class="blob blob3 bg-indigo-900"></div>
+        <div class="blob blob4 bg-indigo-700"></div>
+        <div class="blob blob5 bg-indigo-900"></div>
+        <div class="blob blob6 bg-indigo-900"></div>
+        <div class="flex flex-col items-center justify-end h-1/2 z-5">
+            <div class="flex w-full items-center justify-center mb-8">
+                <span
+                    class="absolute mx-auto py-4 flex border w-fit blur-xl bg-clip-text bg-white/70 text-9xl box-content font-extrabold text-transparent text-center select-none animate-pulse">
+                    Results of 2025
+                </span>
+                <p class="text-9xl text-center text-white z-10">Results of 2025</p>
+            </div>
+            <div class="flex w-full items-center justify-center">
+                <span
+                    class="absolute mx-auto py-4 flex border w-fit blur-xl bg-clip-text bg-white/70 text-4xl box-content font-extrabold text-transparent text-center select-none">
+                    DasSalz|Соль|123abc1920
+                </span>
+                <p class="text-2xl text-center text-white z-10">DasSalz|Соль|123abc1920</p>
+            </div>
+        </div>
+        <button @click="show=2"
+            class="absolute right-0 left-0 bottom-0 w-full h-1/2 z-10 grid place-items-center animate-pulse bg-linear-to-t from-white/10 to-transparent">
+            <i class="bi bi-chevron-double-right text-3xl animate-[bounceLR_2s_infinite] portrait:hidden"
+                style="max-width: 20%; min-width: 20%; width: 20%; color: rgba(255, 255, 255, 0.7);"></i>
+            <i class="bi bi-chevron-double-down text-3xl animate-bounce landscape:hidden"
+                style="color: rgba(255, 255, 255, 0.7);"></i>
+        </button>
+    </div>
+
+    <div x-show="show==2" x-transition:enter="transition ease-out duration-1500"
+        x-transition:enter-start="opacity-0 scale-50" x-transition:enter-end="opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-500" x-transition:leave-start="opacity-100 scale-100"
+        x-transition:leave-end="opacity-0 scale-90">
+
+        <main
+            class="flex items-center justify-center min-h-screen w-screen bg-cover bg-center bg-fixed transition-all duration-1000 overflow-hidden"
+            :style="`background-image: url('${images[currentIndex]}')`">
+
+            <div class="absolute inset-0 backdrop-blur-xs bg-white/50"></div>
+
+            <div class="relative h-full bg-linear-to-t from-indigo-950/80 from-0% to-transparent to-40% portrait:hidden"
+                style="height: 100vh;">
+
+                <button @click="prev()" class="absolute left-0 top-0 w-1/2 h-full z-10"></button>
+
+                <button @click="next()" class="absolute right-0 top-0 w-1/2 h-full z-10"></button>
+
+                <div class="flex h-full transition-transform duration-300"
+                    :style="`transform: translateX(-${Math.max(0, currentIndex - 1) * 33.333}%)`">
+                    <template x-for="(img, index) in images">
+                        <div class="w-1/3 h-full flex-shrink-0 flex flex-col items-center justify-center transition-all duration-300"
+                            :class="{
+                                    'scale-100 opacity-100': index === currentIndex,
+                                    'scale-50 opacity-40': index === currentIndex - 1 || index === currentIndex + 1,
+                                    'scale-0 opacity-0': index < currentIndex - 1 || index > currentIndex + 1
+                                }">
+                            <img :src="img" class="max-w-full max-h-full object-contain rounded-lg">
+                            <p class="text-center text-white text-3xl transition-opacity duration-300 pt-8" :class="{
+                                    'opacity-100': index === currentIndex,
+                                    'opacity-0': index !== currentIndex
+                                }" x-text="months[index]">
+                            </p>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <div class="relative w-full bg-linear-to-t from-indigo-950/80 from-0% to-transparent to-70% landscape:hidden"
+                style="height: 100vh;">
+
+                <button @click="prev()" class="absolute right-0 top-0 w-full h-1/2 z-10"></button>
+
+                <button @click="next()" class="absolute right-0 bottom-0 w-full h-1/2 z-10"></button>
+
+                <div class="flex h-full transition-transform duration-300 flex-col"
+                    :style="`transform: translateY(-${Math.max(0, currentIndex - 1) * 33.333}%)`">
+                    <template x-for="(img, index) in images">
+                        <div class="w-full h-1/3 flex-shrink-0 flex flex-col items-center justify-center transition-all duration-300"
+                            :class="{
+                            'scale-70 opacity-100 mb-8': index === currentIndex,
+                            'scale-30 opacity-40 mb-0': index === currentIndex - 1 || index === currentIndex + 1,
+                            'scale-0 opacity-0 mb-0': index < currentIndex - 1 || index> currentIndex + 1
+                                }">
+                                <img :src="img" class="max-w-full max-h-full object-contain rounded-lg">
+                                <p class="text-center text-white text-5xl transition-opacity duration-300 pt-8 mb-16" :class="{
+                                    'opacity-100 z-20': index === currentIndex,
+                                    'opacity-0 z-0': index !== currentIndex
+                                }" x-text="months[index]">
+                                </p>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div x-show="show==3" x-transition:enter="transition ease-out duration-1500"
+        x-transition:enter-start="opacity-0 scale-50" x-transition:enter-end="opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-500" x-transition:leave-start="opacity-100 scale-100"
+        x-transition:leave-end="opacity-0 scale-90"
+        class="h-full w-full overflow-hidden bg-gradient-to-r from-indigo-800 to-indigo-950">
+        <div class="blob blob1 bg-indigo-800"></div>
+        <div class="blob blob2 bg-indigo-900"></div>
+        <div class="blob blob3 bg-indigo-900"></div>
+        <div class="blob blob4 bg-indigo-700"></div>
+        <div class="blob blob5 bg-indigo-900"></div>
+        <div class="blob blob6 bg-indigo-900"></div>
+        <div class="flex flex-col items-center justify-end h-1/2 z-5">
+            <div class="flex w-full items-center justify-center">
+                <span
+                    class="absolute mx-auto py-4 flex border w-fit blur-xl bg-clip-text bg-white/70 text-9xl box-content font-extrabold text-transparent text-center select-none animate-pulse">
+                    2026
+                </span>
+                <p class="text-9xl text-center text-white z-10">2026</p>
+            </div>
+            <div class="flex w-full items-center justify-center">
+                <span
+                    class="absolute mx-auto py-4 flex border w-fit blur-xl bg-clip-text bg-white/70 text-2xl box-content font-extrabold text-transparent text-center select-none">
+                    DasSalz|Соль|123abc1920
+                </span>
+                <p class="text-2xl text-center text-white z-10">DasSalz|Соль|123abc1920</p>
+            </div>
+            <div class="flex justify-center gap-8 mt-4">
+                <div class="flex items-center justify-center">
+                    <span
+                        class="absolute mx-auto py-4 flex border w-fit blur-xl bg-clip-text bg-white/70 text-2xl box-content font-extrabold text-transparent text-center select-none">
+                        <i class="fa fa-vk" aria-hidden="true"></i>
+                    </span>
+                    <a href="https://vk.com/sodium__chloride" target="_blank"
+                        class="text-2xl text-center text-white z-10"><i class="fa fa-vk" aria-hidden="true"></i></a>
+                </div>
+                <div class="flex items-center justify-center">
+                    <span
+                        class="absolute mx-auto py-4 flex border w-fit blur-xl bg-clip-text bg-white/70 text-4xl box-content font-extrabold text-transparent text-center select-none">
+                        <i class="bi bi-github"></i>
+                    </span>
+                    <a href="https://github.com/123abc1920" target="_blank"
+                        class="text-2xl text-center text-white z-10"><i class="bi bi-github"></i></a>
+                </div>
+                <div class="flex items-center justify-center">
+                    <span
+                        class="absolute mx-auto py-4 flex border w-fit blur-xl bg-clip-text bg-white/70 text-2xl box-content font-extrabold text-transparent text-center select-none">
+                        <i class="fa fa-tumblr" aria-hidden="true"></i>
+                    </span>
+                    <a href="https://www.tumblr.com/123abc1920" target="_blank"
+                        class="text-2xl text-center text-white z-10"><i class="fa fa-tumblr" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+        <button @click="show=2"
+            class="absolute right-0 left-0 bottom-0 w-full h-1/2 z-10 grid place-items-center animate-pulse bg-linear-to-t from-white/10 to-transparent">
+            <i class="bi bi-chevron-double-left text-3xl animate-[bounceLR_2s_infinite] portrait:hidden"
+                style="max-width: 20%; min-width: 20%; width: 20%; color: rgba(255, 255, 255, 0.7);"></i>
+            <i class="bi bi-chevron-double-up text-3xl animate-bounce landscape:hidden"
+                style="color: rgba(255, 255, 255, 0.7);"></i>
+        </button>
+    </div>
+
+</body>
+
+</html>
