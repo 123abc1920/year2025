@@ -2,7 +2,7 @@
 
 @font-face {
     font-family: 'ItalicFont';
-    src: url(../assets/fonts/Great_Vibes/GreatVibes-Regular.ttf);
+    src: url(/year2025/assets/fonts/Great_Vibes/GreatVibes-Regular.ttf);
 }
 
 @keyframes bounceLR {
